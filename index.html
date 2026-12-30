@@ -9,15 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #121826;
-      --border: #1f293d;
+      --bg-main: #070b14;
+      --bg-card: #101726;
+      --bg-panel: #0e1522;
+      --border: #1e2d46;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --accent-blue: #0ea5e9;
       --accent-green: #16a34a;
       --accent-yellow: #eab308;
-      --accent-red: #dc2626;
+      --accent-red: #ef4444;
       --accent-purple: #a855f7;
     }
 
@@ -28,18 +29,17 @@
     }
 
     body {
-      background: var(--bg-main);
+      background: radial-gradient(circle at top, #111d36 0%, var(--bg-main) 55%);
       color: var(--text-primary);
       font-family: 'Inter', 'Segoe UI', sans-serif;
-      line-height: 1.5;
+      line-height: 1.35;
       min-height: 100vh;
     }
 
-    /* ========== MAIN LAYOUT ========== */
     #dashboard {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 14px 12px 32px;
     }
 
     /* Header */
@@ -48,15 +48,17 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: rgba(16, 23, 38, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
     .header-title h1 {
-      font-size: 1.5rem;
-      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -64,25 +66,25 @@
 
     .header-title p {
       color: var(--text-secondary);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(22, 163, 74, 0.15);
+      gap: 7px;
+      background: rgba(22, 163, 74, 0.14);
       border: 1px solid rgba(22, 163, 74, 0.35);
       color: #4ade80;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
     .live-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: #4ade80;
       border-radius: 50%;
       box-shadow: 0 0 8px #4ade80;
@@ -91,144 +93,95 @@
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      50% { opacity: 0.35; }
     }
 
-    /* ========== DIAL METERS (GAUGES) GRID ========== */
-    .gauges-grid {
+    /* ========== ALL-IN-ONE DIAL GRID ========== */
+    .dials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .gauge-card {
-      background: var(--bg-card);
+    .dial-card {
+      background: linear-gradient(180deg, #131c30 0%, var(--bg-card) 100%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 16px 18px;
-      text-align: center;
+      border-radius: 16px;
+      padding: 12px 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .gauge-svg {
+    .dial-card:hover {
+      transform: translateY(-2px);
+      border-color: #334e75;
+    }
+
+    .dial-svg {
       width: 100%;
-      max-width: 240px;
+      max-width: 156px;
       height: auto;
       overflow: visible;
     }
 
-    .gauge-value {
-      font-size: 1.9rem;
+    .dial-value {
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-top: -12px;
+      margin-top: -8px;
+      letter-spacing: -0.3px;
     }
 
-    .gauge-unit {
-      font-size: 1rem;
+    .dial-unit {
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--text-secondary);
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
-    .gauge-title {
+    .dial-label {
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--text-secondary);
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    /* Smooth needle rotation */
-    #powerNeedle {
-      transform-origin: 100px 100px;
-      transform: rotate(-90deg);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Smooth arc fill */
-    .arc-fill {
-      transition: stroke-dashoffset 0.6s ease;
-    }
-
-    /* ========== METRIC CARDS GRID ========== */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-    }
-
-    .card.blue::before { background: var(--accent-blue); }
-    .card.green::before { background: var(--accent-green); }
-    .card.purple::before { background: var(--accent-purple); }
-    .card.red::before { background: var(--accent-red); }
-
-    .card-label {
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
+      margin-top: 2px;
     }
 
-    .card-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-primary);
+    .dial-needle {
+      transform-origin: 100px 100px;
+      transform: rotate(-90deg);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card-unit {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-left: 4px;
+    .arc-fill {
+      transition: stroke-dashoffset 0.55s ease;
     }
 
-    .status-normal {
+    .status-ok {
       color: #4ade80;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
     }
 
     .status-alert {
       color: #f87171;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       animation: pulse 1s infinite;
     }
 
-    /* ========== PANELS & CONTROLS ========== */
+    /* ========== PANELS ========== */
     .panel {
-      background: var(--bg-card);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
 
     .panel-header {
@@ -236,32 +189,37 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .panel-title {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      color: var(--text-primary);
+    }
+
+    .summary-text {
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
 
     .controls-bar input {
       flex: 1;
-      min-width: 180px;
-      padding: 12px 14px;
+      min-width: 160px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-main);
       color: white;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -270,11 +228,11 @@
     }
 
     .btn {
-      padding: 12px 20px;
+      padding: 10px 16px;
       border: none;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -282,25 +240,22 @@
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: white; }
     .btn-success { background: #16a34a; color: white; }
-    .btn-danger { background: rgba(220, 38, 38, 0.15); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.4); }
-    .btn-danger:hover { background: #dc2626; color: white; }
-
-    .summary-text {
-      color: var(--accent-blue);
-      font-size: 0.9rem;
-      font-weight: 600;
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
+    .btn-danger:hover { background: #ef4444; color: white; }
 
     .chart-wrapper {
       position: relative;
-      height: 320px;
+      height: 260px;
       width: 100%;
     }
 
-    /* Responsive Table */
     .table-wrapper {
       width: 100%;
-      max-height: 360px;
+      max-height: 300px;
       overflow: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -309,9 +264,9 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 540px;
+      min-width: 520px;
       text-align: left;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
 
     thead th {
@@ -319,13 +274,12 @@
       top: 0;
       background: #0b1120;
       color: var(--text-secondary);
-      font-weight: 600;
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
     }
 
     tbody td {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -336,27 +290,40 @@
     .empty-msg {
       text-align: center;
       color: var(--text-secondary);
-      padding: 24px;
+      padding: 20px;
     }
 
-    /* ========== MOBILE & TABLET ========== */
-    @media (max-width: 768px) {
-      .gauges-grid {
-        grid-template-columns: repeat(2, 1fr);
+    /* ========== RESPONSIVE BREAKPOINTS ========== */
+    @media (max-width: 1024px) {
+      .dials-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
-      .metrics-grid {
+    }
+
+    @media (max-width: 680px) {
+      .dials-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .dial-card {
+        padding: 10px 8px;
+        border-radius: 14px;
+      }
+      .dial-svg {
+        max-width: 132px;
+      }
+      .dial-value {
+        font-size: 1.08rem;
+      }
+      .dial-label {
+        font-size: 0.69rem;
       }
       .chart-wrapper {
-        height: 250px;
+        height: 210px;
       }
     }
 
-    @media (max-width: 520px) {
-      .gauges-grid,
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 420px) {
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
@@ -365,100 +332,126 @@
       .controls-bar .btn {
         width: 100%;
       }
-      .header-title h1 {
-        font-size: 1.25rem;
-      }
     }
   </style>
 </head>
 <body>
 
   <div id="dashboard">
-    <!-- Top Header -->
+    <!-- Header -->
     <div class="header">
       <div class="header-title">
         <h1>⚡ Smart Energy Pro</h1>
-        <p>Live Meter Gauges & Billing Monitor</p>
+        <p>All-in-One Live Gauge Telemetry</p>
       </div>
       <div class="live-badge">
         <span class="live-dot"></span>
-        <span>Live Firebase Feed</span>
+        <span>Live Firebase</span>
       </div>
     </div>
 
-    <!-- 1. DIAL METERS (GAUGES) -->
-    <div class="gauges-grid">
-      <!-- Dial 1: Multi-zone Needle Gauge (Power) -->
-      <div class="gauge-card">
-        <svg class="gauge-svg" viewBox="0 0 200 115">
-          <!-- Red / Orange / Green Zones -->
-          <path d="M 20 100 A 80 80 0 0 1 75 24" fill="none" stroke="#16a34a" stroke-width="24" />
-          <path d="M 75 24 A 80 80 0 0 1 125 24" fill="none" stroke="#eab308" stroke-width="24" />
-          <path d="M 125 24 A 80 80 0 0 1 180 100" fill="none" stroke="#dc2626" stroke-width="24" />
-          <!-- Moving Needle -->
-          <g id="powerNeedle">
-            <polygon points="96,100 104,100 100,20" fill="#f8fafc" />
+    <!-- ALL READINGS WITH DIAL METERS -->
+    <div class="dials-grid">
+      <!-- 1. Voltage Dial (Needle) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 75 24" fill="none" stroke="#eab308" stroke-width="22" />
+          <path d="M 75 24 A 80 80 0 0 1 125 24" fill="none" stroke="#16a34a" stroke-width="22" />
+          <path d="M 125 24 A 80 80 0 0 1 180 100" fill="none" stroke="#ef4444" stroke-width="22" />
+          <g id="voltageNeedle" class="dial-needle">
+            <polygon points="96,100 104,100 100,22" fill="#f8fafc" />
             <circle cx="100" cy="100" r="8" fill="#f8fafc" />
           </g>
         </svg>
-        <div class="gauge-value"><span id="power">0.00</span><span class="gauge-unit">W</span></div>
-        <div class="gauge-title">Live Power Load</div>
+        <div class="dial-value"><span id="voltage">0.0</span><span class="dial-unit">V</span></div>
+        <div class="dial-label">Voltage</div>
       </div>
 
-      <!-- Dial 2: Blue Arc Gauge (Limit Usage %) -->
-      <div class="gauge-card">
-        <svg class="gauge-svg" viewBox="0 0 200 115">
-          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1f293d" stroke-width="24" />
-          <path id="limitArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#0ea5e9" stroke-width="24" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+      <!-- 2. Current Dial (Arc) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="22" />
+          <path id="currentArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#0ea5e9" stroke-width="22" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
         </svg>
-        <div class="gauge-value"><span id="limitPercent">0.0</span><span class="gauge-unit">%</span></div>
-        <div class="gauge-title">Energy Limit Used</div>
+        <div class="dial-value"><span id="current">0.00</span><span class="dial-unit">A</span></div>
+        <div class="dial-label">Current</div>
       </div>
 
-      <!-- Dial 3: Yellow Arc Gauge (Voltage) -->
-      <div class="gauge-card">
-        <svg class="gauge-svg" viewBox="0 0 200 115">
-          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1f293d" stroke-width="24" />
-          <path id="voltageArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#eab308" stroke-width="24" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+      <!-- 3. Power Dial (Multi-Zone Needle) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 75 24" fill="none" stroke="#16a34a" stroke-width="22" />
+          <path d="M 75 24 A 80 80 0 0 1 125 24" fill="none" stroke="#eab308" stroke-width="22" />
+          <path d="M 125 24 A 80 80 0 0 1 180 100" fill="none" stroke="#ef4444" stroke-width="22" />
+          <g id="powerNeedle" class="dial-needle">
+            <polygon points="96,100 104,100 100,22" fill="#f8fafc" />
+            <circle cx="100" cy="100" r="8" fill="#f8fafc" />
+          </g>
         </svg>
-        <div class="gauge-value"><span id="voltage">0.0</span><span class="gauge-unit">V</span></div>
-        <div class="gauge-title">Live Voltage</div>
+        <div class="dial-value"><span id="power">0.0</span><span class="dial-unit">W</span></div>
+        <div class="dial-label">Power Load</div>
+      </div>
+
+      <!-- 4. Energy Used Dial (Arc) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="22" />
+          <path id="energyArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#a855f7" stroke-width="22" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+        </svg>
+        <div class="dial-value"><span id="energy">0.00</span><span class="dial-unit">kWh</span></div>
+        <div class="dial-label">Energy Used</div>
+      </div>
+
+      <!-- 5. Limit Usage Dial (Arc) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="22" />
+          <path id="limitArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#38bdf8" stroke-width="22" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+        </svg>
+        <div class="dial-value"><span id="limit">0.00</span><span class="dial-unit">kWh</span></div>
+        <div class="dial-label">Limit (<span id="limitPct">0</span>%)</div>
+      </div>
+
+      <!-- 6. Bill Dial (Arc) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="22" />
+          <path id="billArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#22c55e" stroke-width="22" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+        </svg>
+        <div class="dial-value"><span id="bill">0</span><span class="dial-unit">PKR</span></div>
+        <div class="dial-label">Estimated Bill</div>
+      </div>
+
+      <!-- 7. Status Dial (Zone Arc) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 100 20" fill="none" stroke="#16a34a" stroke-width="22" />
+          <path d="M 100 20 A 80 80 0 0 1 180 100" fill="none" stroke="#ef4444" stroke-width="22" />
+          <g id="statusNeedle" class="dial-needle">
+            <polygon points="96,100 104,100 100,26" fill="#f8fafc" />
+            <circle cx="100" cy="100" r="8" fill="#f8fafc" />
+          </g>
+        </svg>
+        <div class="dial-value" id="alert"><span class="status-ok">Normal</span></div>
+        <div class="dial-label">System Alert</div>
+      </div>
+
+      <!-- 8. Total Stored Dial (Arc) -->
+      <div class="dial-card">
+        <svg class="dial-svg" viewBox="0 0 200 112">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="22" />
+          <path id="totalArc" class="arc-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#f59e0b" stroke-width="22" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+        </svg>
+        <div class="dial-value"><span id="totalEnergy">0.00</span><span class="dial-unit">kWh</span></div>
+        <div class="dial-label">Total Stored</div>
       </div>
     </div>
 
-    <!-- 2. SUMMARY CARDS -->
-    <div class="metrics-grid">
-      <div class="card blue">
-        <div class="card-label"><span>Current</span><span>〰️</span></div>
-        <div class="card-value"><span id="current">0.00</span><span class="card-unit">A</span></div>
-      </div>
-
-      <div class="card purple">
-        <div class="card-label"><span>Energy Used</span><span>🔋</span></div>
-        <div class="card-value"><span id="energy">0.00</span><span class="card-unit">kWh</span></div>
-      </div>
-
-      <div class="card blue">
-        <div class="card-label"><span>Energy Limit</span><span>🎯</span></div>
-        <div class="card-value"><span id="limit">0.00</span><span class="card-unit">kWh</span></div>
-      </div>
-
-      <div class="card green">
-        <div class="card-label"><span>Estimated Bill</span><span>💰</span></div>
-        <div class="card-value"><span id="bill">0</span><span class="card-unit">PKR</span></div>
-      </div>
-
-      <div class="card red">
-        <div class="card-label"><span>System Status</span><span>🛡️</span></div>
-        <div class="card-value" id="alert"><span class="status-normal">✅ Normal</span></div>
-      </div>
-    </div>
-
-    <!-- 3. CONTROLS PANEL -->
+    <!-- Controls -->
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">⚙️ Meter Controls</div>
-        <div id="daily" class="summary-text">📊 Total Stored Energy: Loading...</div>
+        <div id="daily" class="summary-text">📊 Total Stored: Loading...</div>
       </div>
       <div class="controls-bar">
         <input type="number" id="newLimit" placeholder="Set New Limit (kWh)" step="0.1" min="0">
@@ -467,7 +460,7 @@
       </div>
     </div>
 
-    <!-- 4. LIVE CHART PANEL -->
+    <!-- Live Chart -->
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">📈 Live Performance Chart</div>
@@ -477,10 +470,10 @@
       </div>
     </div>
 
-    <!-- 5. HISTORY PANEL -->
+    <!-- History Table -->
     <div class="panel">
       <div class="panel-header">
-        <div class="panel-title">📊 History Data (Last 12 Hours)</div>
+        <div class="panel-title">📊 History Data (Last 12H)</div>
         <button class="btn btn-primary" onclick="loadHistory()">Refresh History</button>
       </div>
       <div class="table-wrapper">
@@ -505,7 +498,6 @@
   </div>
 
   <script>
-    // Firebase Config
     var firebaseConfig = {
       apiKey: "dq08PQL2JHCpD13e9295WjatZXFnQOZLCH7Ez4aO",
       databaseURL: "https://esp-983b0-default-rtdb.firebaseio.com/"
@@ -517,46 +509,42 @@
 
     var db = firebase.database().ref("smart_home1");
 
-    // Chart Setup
+    // Chart
     var ctx = document.getElementById('chart').getContext('2d');
     var chart = new Chart(ctx, {
       type: 'line',
       data: {
         labels: [],
         datasets: [
-          { label: 'Voltage (V)', data: [], borderColor: '#eab308', backgroundColor: 'rgba(234, 179, 8, 0.1)', borderWidth: 2, tension: 0.3, fill: true },
-          { label: 'Current (A)', data: [], borderColor: '#0ea5e9', backgroundColor: 'rgba(14, 165, 233, 0.1)', borderWidth: 2, tension: 0.3, fill: true },
-          { label: 'Power (W)', data: [], borderColor: '#16a34a', backgroundColor: 'rgba(22, 163, 74, 0.1)', borderWidth: 2, tension: 0.3, fill: true }
+          { label: 'Voltage (V)', data: [], borderColor: '#eab308', backgroundColor: 'rgba(234,179,8,0.1)', borderWidth: 2, tension: 0.3, fill: true },
+          { label: 'Current (A)', data: [], borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,0.1)', borderWidth: 2, tension: 0.3, fill: true },
+          { label: 'Power (W)', data: [], borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,0.1)', borderWidth: 2, tension: 0.3, fill: true }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { color: '#cbd5e1' } }
-        },
+        plugins: { legend: { labels: { color: '#cbd5e1' } } },
         scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148, 163, 184, 0.08)' } },
-          y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148, 163, 184, 0.08)' } }
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
+          y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } }
         }
       }
     });
 
-    // Helper: Update SVG Arc (maxLength = 251.3)
-    function updateArc(elementId, percent) {
-      var clamped = Math.max(0, Math.min(100, percent));
+    function setArc(id, pct) {
+      var clamped = Math.max(0, Math.min(100, pct));
       var offset = 251.3 - (251.3 * clamped / 100);
-      document.getElementById(elementId).style.strokeDashoffset = offset;
+      document.getElementById(id).style.strokeDashoffset = offset;
     }
 
-    // Helper: Update Power Needle (0 to 5000W default scale)
-    function updateNeedle(power, maxPower) {
-      var ratio = Math.max(0, Math.min(1, power / maxPower));
-      var angle = -90 + (ratio * 180); // -90deg left to +90deg right
-      document.getElementById("powerNeedle").style.transform = `rotate(${angle}deg)`;
+    function setNeedle(id, value, maxVal) {
+      var ratio = Math.max(0, Math.min(1, value / maxVal));
+      var angle = -90 + (ratio * 180);
+      document.getElementById(id).style.transform = `rotate(${angle}deg)`;
     }
 
-    // LIVE DATA LISTENER
+    // Live Data
     db.on("value", function(snapshot) {
       var d = snapshot.val();
       if (!d) return;
@@ -567,37 +555,36 @@
       var energy = d.energy || 0;
       var limit = d.energyLimit || 0;
 
-      // Update text values
       document.getElementById("voltage").innerText = voltage.toFixed(1);
       document.getElementById("current").innerText = current.toFixed(2);
       document.getElementById("power").innerText = power.toFixed(1);
       document.getElementById("energy").innerText = energy.toFixed(2);
       document.getElementById("limit").innerText = limit.toFixed(2);
 
-      // 1. Update Power Needle (Max 5000W; change 5000 if your load is higher/lower)
-      updateNeedle(power, 5000);
+      // Dials update (scale values aap apne meter ke hisab se adjust kar sakte hain)
+      setNeedle("voltageNeedle", voltage, 300);
+      setArc("currentArc", (current / 30) * 100);
+      setNeedle("powerNeedle", power, 5000);
+      setArc("energyArc", (energy / Math.max(limit, 10)) * 100);
 
-      // 2. Update Voltage Arc (0V to 300V scale)
-      updateArc("voltageArc", (voltage / 300) * 100);
+      var pct = limit > 0 ? Math.min((energy / limit) * 100, 100) : 0;
+      document.getElementById("limitPct").innerText = pct.toFixed(0);
+      setArc("limitArc", pct);
 
-      // 3. Update Limit % Arc
-      var limitPct = limit > 0 ? Math.min((energy / limit) * 100, 100) : 0;
-      document.getElementById("limitPercent").innerText = limitPct.toFixed(1);
-      updateArc("limitArc", limitPct);
-
-      // Bill Calculation
       var unitRate = 25;
-      document.getElementById("bill").innerText = (energy * unitRate).toFixed(0);
+      var bill = energy * unitRate;
+      document.getElementById("bill").innerText = bill.toFixed(0);
+      setArc("billArc", (bill / 25000) * 100);
 
-      // Alert Status
       var alertEl = document.getElementById("alert");
       if (d.alert) {
-        alertEl.innerHTML = '<span class="status-alert">⚠️ LIMIT EXCEEDED!</span>';
+        alertEl.innerHTML = '<span class="status-alert">Exceeded</span>';
+        document.getElementById("statusNeedle").style.transform = "rotate(55deg)";
       } else {
-        alertEl.innerHTML = '<span class="status-normal">✅ Normal</span>';
+        alertEl.innerHTML = '<span class="status-ok">Normal</span>';
+        document.getElementById("statusNeedle").style.transform = "rotate(-55deg)";
       }
 
-      // Live Chart Update
       var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       chart.data.labels.push(time);
       chart.data.datasets[0].data.push(voltage);
@@ -611,7 +598,6 @@
       chart.update();
     });
 
-    // SET LIMIT
     function setLimit() {
       var val = document.getElementById("newLimit").value;
       if (val !== "" && Number(val) >= 0) {
@@ -622,22 +608,22 @@
       }
     }
 
-    // RESET ENERGY
     function resetEnergy() {
       if (confirm("Are you sure you want to reset energy data?")) {
         firebase.database().ref("smart_home1/reset_command").set(1);
       }
     }
 
-    // DAILY ENERGY
+    // Total Stored Energy
     firebase.database().ref("history").once("value", function(snapshot) {
       var data = snapshot.val();
       var total = 0;
       Object.values(data || {}).forEach(item => total += item.energy || 0);
-      document.getElementById("daily").innerText = "📊 Total Stored Energy: " + total.toFixed(2) + " kWh";
+      document.getElementById("totalEnergy").innerText = total.toFixed(2);
+      document.getElementById("daily").innerText = "📊 Total Stored: " + total.toFixed(2) + " kWh";
+      setArc("totalArc", (total / 500) * 100);
     });
 
-    // LOAD HISTORY
     function loadHistory() {
       var table = document.getElementById("historyTable");
       table.innerHTML = '<tr><td colspan="5" class="empty-msg">Loading history...</td></tr>';
